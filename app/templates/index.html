@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>分类小站 · 垃圾分类智能助手</title>
+  <link rel="stylesheet" href="/static/style.css" type="text/css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">♻️ 分类小站 · 垃圾分类智能助手</div>
+    <div class="tip">拍照上传物品，或用语音描述要扔的东西，助手为你判断类别、给出投放处理步骤</div>
+  </header>
+
+  <main class="layout">
+    <section class="chat-panel">
+      <div id="chatbox">
+        <div class="answer-box">
+          您好，我是垃圾分类助手。您可以：<br>
+          ① 文字描述要扔的物品；② 点「📷 拍照识别」上传物品照片；③ 点「🎤 语音提问」直接说话。<br>
+          分类结果和投放建议会自动朗读，方便快速收听。
+        </div>
+      </div>
+
+      <div id="bottom">
+        <div class="image-area" id="imageDiv" style="display:none;">
+          <img id="preview" alt="物品预览">
+        </div>
+        <input type="file" id="imageInput" accept="image/*" style="display:none;">
+        <input type="file" id="audioInput" accept="audio/*" style="display:none;">
+
+        <div class="input-area">
+          <input type="text" id="item" placeholder="物品（选填，如：废电池、易拉罐、外卖餐盒、剩菜）">
+          <textarea id="question" rows="3"
+            placeholder="描述一下物品，如：喝空的易拉罐、沾了油污的外卖餐盒、用完的纽扣电池…（Ctrl+Enter 发送）"></textarea>
+        </div>
+
+        <div class="btn-area">
+          <button id="qa-button" onclick="doAsk()">💬 提问</button>
+          <button id="vision-button" onclick="addImage()">📷 拍照识别</button>
+          <button id="voice-button" onclick="toggleRecord()">🎤 语音提问</button>
+          <label class="checkbox"><input type="checkbox" id="auto-speak" checked> 自动朗读建议</label>
+          <button id="clear-button" onclick="clearChat()">清空对话</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="side-panel">
+      <h3>📋 历史分类记录</h3>
+      <div id="history-list" class="history-list">
+        <div class="empty">暂无记录</div>
+      </div>
+    </aside>
+  </main>
+
+  <audio id="player" style="display:none;"></audio>
+  <script src="/static/script.js"></script>
+</body>
+</html>
